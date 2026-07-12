@@ -1,0 +1,102 @@
+# ============================================================
+# 垂直领域大模型微调 - 医学问答助手
+# 依赖包版本要求
+# ============================================================
+
+# ============ PyTorch 核心 ============
+# PyTorch 2.1.0+ 提供更好的 Flash Attention 支持
+# CUDA 12.1 版本推荐，11.8 也能工作
+torch>=2.1.0
+torchvision>=0.16.0  # 可选，用于图像相关任务
+torchaudio>=2.1.0   # 可选，用于音频相关任务
+
+# ============ HuggingFace 生态 ============
+# Transformers 是 HuggingFace 的核心库，提供模型加载、微调等功能
+transformers>=4.40.0
+
+# PEFT (Parameter-Efficient Fine-Tuning) - LoRA/QLoRA 实现
+peft>=0.10.0
+
+# accelerate - 分布式训练和混合精度支持
+accelerate>=0.27.0
+
+# datasets - 高效数据加载和处理
+datasets>=2.18.0
+
+# 🤗 huggingface_hub - 模型下载管理
+huggingface-hub>=0.20.0
+
+# ============ 量化相关 ============
+# bitsandbytes - 4-bit 量化支持（核心依赖！）
+# 这是 QLoRA 的关键技术组件
+bitsandbytes>=0.43.0
+
+# scipy - bitsandbytes 的依赖，用于数值计算
+scipy>=1.11.0
+
+# ============ 数据处理 ============
+# pandas - 数据分析
+pandas>=2.0.0
+
+# numpy - 数值计算
+numpy>=1.24.0
+
+# ============ 训练相关 ============
+# trl - 基于 transformers 的强化学习工具，包含 SFTTrainer
+trl>=0.8.0
+
+# pillow - 图片处理
+Pillow>=10.0.0
+
+# ============ Web 应用 ============
+# Streamlit - 快速构建 Web 应用
+streamlit>=1.30.0
+
+# ============ 配置管理 ============
+# python-dotenv - 从 .env 文件加载环境变量
+python-dotenv>=1.0.0
+
+# ============ 可视化 ============
+# matplotlib - 绘图
+matplotlib>=3.7.0
+
+# seaborn - 统计数据可视化
+seaborn>=0.12.0
+
+# ============ 其他工具 ============
+# tqdm - 进度条
+tqdm>=4.66.0
+
+# requests - HTTP 请求（用于下载数据）
+requests>=2.31.0
+
+# 调试和日志
+loguru>=0.7.0
+
+# 类型检查（可选，提高代码质量）
+typing-extensions>=4.8.0
+
+# ============ 国内镜像安装命令 ============
+# 如果网络慢，使用以下命令安装：
+# 
+# pip install -r requirements.txt \
+#     -i https://mirrors.aliyun.com/pypi/simple/ \
+#     --trusted-host mirrors.aliyun.com
+#
+# 或者使用 HuggingFace 镜像：
+# export HF_ENDPOINT=https://hf-mirror.com
+# pip install -r requirements.txt
+
+# ============ 特别说明 ============
+# 
+# 关于 CUDA 版本：
+#   - 如果使用 CUDA 12.1，运行：pip install torch --index-url https://download.pytorch.org/whl/cu121
+#   - 如果使用 CUDA 11.8，运行：pip install torch --index-url https://download.pytorch.org/whl/cu118
+#
+# 关于 bitsandbytes：
+#   - Windows 用户注意：bitsandbytes 在 Windows 上支持有限，建议使用 Linux/macOS
+#   - 如果安装失败，查看 https://github.com/TimDettmers/bitsandbytes/releases
+#
+# 关于 Apple Silicon (M1/M2/M3)：
+#   - 使用 pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+#   - Metal 是 Apple 的 GPU 框架，但目前 PyTorch 支持还不完善
